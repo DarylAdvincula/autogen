@@ -1,0 +1,22 @@
+[project]
+name = "autogen"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "DarylAdvincula", email = "kyledaryladvincula2004@gmail.com" }
+]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "playwright>=1.66.1",
+]
+
+[project.scripts]
+autogen = "autogen:main"
+
+[tool.uv.build-backend]
+module-root = "core"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

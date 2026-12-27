@@ -1,0 +1,22 @@
+# Python bytecode & cache
+__pycache__/
+*.py[oc]
+*.egg-info/
+
+# Build & distribution
+build/
+dist/
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Local Stuff
+config.py
+
+core/projects/
