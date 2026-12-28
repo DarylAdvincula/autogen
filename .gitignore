@@ -18,5 +18,9 @@ venv/
 
 # Local Stuff
 config.py
+core/projects/*
+core/plugins/*
 
-core/projects/
+# Preserved Stuff
+!.gitkeep
+

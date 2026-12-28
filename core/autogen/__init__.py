@@ -1,8 +1,9 @@
 import sys
 
 from autogen import services
-from autogen.browser_automation import chatgpt
-from autogen.browser_automation import eleven_labs
+from autogen.providers.script import services as script_services
+from autogen.providers.voice_over import services as voice_over_services
+from autogen.providers.transcript import services as transcription_services
 
 
 def run_theme_list_display() -> None:
@@ -16,8 +17,9 @@ def run_project_list_display() -> None:
 
 
 def run_pipeline(project_name: str) -> None:
-    chatgpt.generate_script(project_name)
-    eleven_labs.generate_voice_over(project_name)
+    script_services.get_available_provider().generate_script(project_name)
+    voice_over_services.get_available_provider().generate_voice_over(project_name)
+    transcription_services.get_available_provider().generate_transcription(project_name)
 
 
 def main():
