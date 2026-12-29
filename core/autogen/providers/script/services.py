@@ -1,7 +1,7 @@
 
 from autogen import config
 from autogen import services
-from autogen.providers.script.chatgpt import ChatGPT
+from autogen.providers.script.chat_gpt import ChatGPT
 from autogen.providers.script.base_provider import BaseScriptProvider
 from autogen.providers.script.constants import FreeScriptProvider, PaidScriptProvider
 

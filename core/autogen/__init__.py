@@ -3,6 +3,7 @@ import sys
 from autogen import services
 from autogen.providers.script import services as script_services
 from autogen.providers.voice_over import services as voice_over_services
+from autogen.providers.composition import services as composition_services
 from autogen.providers.transcript import services as transcription_services
 
 
@@ -20,6 +21,8 @@ def run_pipeline(project_name: str) -> None:
     script_services.get_available_provider().generate_script(project_name)
     voice_over_services.get_available_provider().generate_voice_over(project_name)
     transcription_services.get_available_provider().generate_transcription(project_name)
+    services.initalize_composition(project_name)
+    composition_services.get_available_provider().generate_composition(project_name)
 
 
 def main():

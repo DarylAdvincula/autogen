@@ -1,6 +1,8 @@
 import json
+import subprocess
 
 from uuid import uuid4
+from mutagen import File
 from pathlib import Path
 
 from autogen import config
@@ -57,7 +59,7 @@ def create_project(theme: str) -> Path:
         raise ValueError("[autogen-project-setup] Invalid theme")
     
     project_name = str(uuid4()).replace("-", "")[:8]
-    project_dir = config.AUTOGEN_PROJECTS_DIR / project_name
+    project_dir = get_project_dir(project_name)
 
     project_dir.mkdir(parents=True, exist_ok=True)
     print(f"[autogen-project-creation] Project has been created as \"{project_name}\" with theme \"{theme}\".")
@@ -74,5 +76,52 @@ def create_project(theme: str) -> Path:
     return project_dir
 
 
-def generate_transcription(project_name: str) -> None:
-    pass
+def initalize_composition(project_name: str) -> None:
+    project_dir = get_project_dir(project_name)
+    state = read_project_state_by_name(project_name)
+
+    if ProjectState.TRANSCRIPT_GENERATION.value not in state["steps"]:
+        raise RuntimeError("[autogen-composition-initialization] The project has no generated transcript yet")
+
+    if ProjectState.COMPOSITION_INITIALIZATION.value in state["steps"]:
+        return
+        
+    initialization_command = [
+        "npx.cmd",
+        "hyperframes",
+        "init",
+        "composition",
+        "--example",
+        "blank",
+        "--skip-skills",
+        "--non-interactive"
+    ]
+    
+    subprocess.run(
+        initialization_command,
+        check=True,
+        cwd=project_dir
+    )
+    state["steps"].append(ProjectState.COMPOSITION_INITIALIZATION.value)
+    write_project_state(project_dir, state)
+
+
+def get_project_voice_over_path(project_name: str) -> Path:
+    project_dir = get_project_dir(project_name)
+
+    for file in project_dir.iterdir():
+        if file.name.startswith("voice_over"):
+            return file
+    
+    raise RuntimeError("[autogen-get-voice-over-path] The project has no voice-over yet")
+
+
+def get_project_voice_over_duration(project_name: str) -> float:
+    voice_over_path = get_project_voice_over_path(project_name)
+    audio = File(voice_over_path)
+
+    if audio is None or audio.info is None:
+        raise ValueError(f"[autogen-get-voice-over-duration] Unsupported audio file \"{voice_over_path}\"")
+
+    return audio.info.length
+
